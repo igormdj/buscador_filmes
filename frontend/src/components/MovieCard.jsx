@@ -4,18 +4,11 @@ export default function MovieCard({ movie, onClick }) {
   const hasValidPoster = movie.poster_url && movie.poster_url !== 'N/A';
 
   return (
-    <div
-      role="button"
-      tabIndex={0}
+    <button
+      type="button"
       aria-label={`Ver detalhes do filme ${movie.title}`}
       className="movie-card"
       onClick={onClick}
-      onKeyDown={(e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          onClick();
-        }
-      }}
     >
       {hasValidPoster ? (
         <img src={movie.poster_url} alt={`Pôster do filme ${movie.title}`} className="movie-card__poster" />
@@ -36,6 +29,6 @@ export default function MovieCard({ movie, onClick }) {
           )}
         </div>
       </div>
-    </div>
+    </button>
   );
 }

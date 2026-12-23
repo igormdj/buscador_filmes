@@ -117,12 +117,14 @@
 }
 
 .movie-card {
-  background-color: var(--bg-card);
-  border-radius: 10px;
-  overflow: hidden;
+  border: none;
+  background: none;
+  padding: 0;
+  font: inherit;
+  text-align: left;
+  color: inherit;
   cursor: pointer;
-  border: 1px solid var(--border-card);
-  transition: transform 0.2s ease, border-color 0.2s ease;
+  width: 100%;
 }
 
 /* Substitui os handlers de mouse JS por CSS */
