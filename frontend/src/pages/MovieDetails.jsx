@@ -24,45 +24,51 @@ export default function MovieDetails() {
     fetchMovie();
   }, [id]);
 
-  if (loading) return <p style={{ textAlign: 'center', color: '#fff', marginTop: '50px' }}>A carregar detalhes...</p>;
-  if (!movie) return <p style={{ textAlign: 'center', color: '#fff', marginTop: '50px' }}>Filme não encontrado.</p>;
+  if (loading) return <p className="details-status">A carregar detalhes...</p>;
+  if (!movie) return <p className="details-status">Filme não encontrado.</p>;
 
   return (
-    <div style={{ maxWidth: '800px', margin: '40px auto', padding: '20px', color: '#fff', fontFamily: 'sans-serif' }}>
+    <div className="details-page">
       <button
+        type="button"
+        className="details-back"
         onClick={() => navigate('/')}
-        style={{
-          display: 'flex', alignItems: 'center', gap: '8px',
-          background: '#333', color: '#fff', border: 'none',
-          padding: '10px 18px', borderRadius: '20px', cursor: 'pointer', marginBottom: '25px'
-        }}
       >
         <ArrowLeft size={18} /> Voltar ao Catálogo
       </button>
 
-      <div style={{ display: 'flex', gap: '30px', flexWrap: 'wrap', background: '#1a1a1a', padding: '25px', borderRadius: '12px', border: '1px solid #333' }}>
+      <div className="details-card">
         {movie.poster_url && movie.poster_url !== 'N/A' ? (
-          <img src={movie.poster_url} alt={movie.title} style={{ width: '220px', height: '330px', objectFit: 'cover', borderRadius: '8px' }} />
+          <img
+            src={movie.poster_url}
+            alt={movie.title}
+            className="details-poster"
+          />
         ) : (
-          <div style={{ width: '220px', height: '330px', background: '#262626', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '8px' }}>
+          <div className="details-poster-empty">
             <Film size={50} color="#555" />
           </div>
         )}
 
-        <div style={{ flex: 1 }}>
-          <h1 style={{ margin: '0 0 15px 0', fontSize: '2rem' }}>{movie.title}</h1>
-          <p style={{ color: '#aaa', margin: '6px 0' }}><strong>Ano de Lançamento:</strong> {movie.release_year || 'N/A'}</p>
-          <p style={{ color: '#aaa', margin: '6px 0' }}><strong>Gênero:</strong> {movie.genre || 'N/A'}</p>
-          
+        <div className="details-info">
+          <h1 className="details-title">{movie.title}</h1>
+          <p className="details-meta">
+            <strong>Ano de Lançamento:</strong> {movie.release_year || 'N/A'}
+          </p>
+          <p className="details-meta">
+            <strong>Gênero:</strong> {movie.genre || 'N/A'}
+          </p>
+
           {movie.rating && (
-            <p style={{ color: '#f3ce13', margin: '6px 0', display: 'flex', alignItems: 'center', gap: '6px' }}>
-              <Star size={18} fill="#f3ce13" /> <strong>Nota:</strong> {movie.rating} / 10
+            <p className="details-rating">
+              <Star size={18} fill="#f3ce13" />{' '}
+              <strong>Nota:</strong> {movie.rating} / 10
             </p>
           )}
 
-          <div style={{ marginTop: '20px', borderTop: '1px solid #333', paddingTop: '15px' }}>
-            <h3 style={{ margin: '0 0 10px 0' }}>Sinopse</h3>
-            <p style={{ color: '#ccc', lineHeight: '1.6', fontSize: '0.95rem' }}>
+          <div className="details-synopsis">
+            <h3>Sinopse</h3>
+            <p>
               {movie.description || 'Nenhuma sinopse disponível para este filme.'}
             </p>
           </div>
