@@ -14,6 +14,9 @@ class Movie < ApplicationRecord
         where("genre ILIKE ?", "%#{sanitized}%")
     }
 
+    validates :title, presence: true
+    validates :tmdb_id, uniqueness: true, allow_nil: true
+
     def as_api_json
         as_json(only: %i[id title genre release_year description poster_url]).merge(
             "rating" => rating&.to_f)

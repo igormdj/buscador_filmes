@@ -7,25 +7,30 @@ unless File.exist?(csv_path)
   exit
 end
 
-puts "Limpando registros antigos no PostgreSQL..."
-Movie.destroy_all
+puts "Limpando registros antigos (sem callbacks, via SQL direto)..."
+Movie.delete_all
 
-puts "Importando filmes com o mapeamento correto..."
-
+puts "Lendo CSV..."
 csv_text = File.read(csv_path)
 csv = CSV.parse(csv_text, headers: true, encoding: 'UTF-8')
 
+movies_attrs = []
 csv.each do |row|
-  # Extrai apenas o ano (YYYY) do campo 'release_date'
   year = row['release_date'].present? ? row['release_date'].slice(0, 4).to_i : nil
 
-  Movie.create!(
-    title: row['title'],
-    genre: row['genres'],
+  movies_attrs << {
+    title:        row['title'],
+    genre:        row['genres'],
     release_year: year,
-    description: row['overview'],
-    rating: row['vote_average']
-  )
+    description:  row['overview'],
+    rating:       row['vote_average'],
+    tmdb_id:      row['id'],
+    created_at:   Time.current,
+    updated_at:   Time.current
+  }
 end
+
+puts "Inserindo #{movies_attrs.size} filmes em uma única operação..."
+Movie.insert_all(movies_attrs)
 
 puts "Sucesso! Total de filmes cadastrados: #{Movie.count}"
